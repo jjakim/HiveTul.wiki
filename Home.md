@@ -1,0 +1,14 @@
+Welcome to the HiveTul wiki!
+
+Although changes to the files are outlined in the readme files (where folks will usually look) this is to outline a project overview.
+This started as a fork from the Hivetool project, I decided that I wanted more perl and less bash. I also wanted each chunka code to be atomic. both for debugging and to make the code more uniform.
+I also chose not to include weather data. This data is available from multiple sources and the difference of a degree or two will not invalidate the rest of the data collection. Without that data, the collected data is more controllable and uniform. I found that even among WeatherUnderground sites, the data collected and the presentation varied greatly. Without having to account for every variation, this simplified the code and reduced the database.
+Now for the database. Since the data is greatly reduced, I would like to use a basic flat text file. Several reasons; flat data would be smaller than a database, there is reduced code complexity, small data corruptions do not corrupt the entire dataset, and data can most easily be ported to RRD (for display), mySQL (for archival and compatibility), XML (for NASA?) and well, _everybody_ will import flat data. 
+
+So what new functionality do I want to add? First, the requirement for a zero value is an issue for me. If this is installed on a hive -midseason-, what is the value of zero? The empty hive (can't - full of bees and wax), true zero (ok, so now the hive is part of the calculation), the weight at that moment (kinda arbitrary). So I really didn't like any of those. What is desired is the delta weight. Zero is irrelevant. So what I really need is a way to 'calibrate' at any time. 
+
+My proposal is that the weight is monitored for a single reading 'large' jump (up or down) at which point it begins the calibration routine. If the new value is stable (and within reason, more on that later), then this is accepted as a calibration point and an inspection period. 
+
+The user/beekeeper will carry out a five pound object (I expect to take a 1 gallon (about eight pounds full) plastic jug with me to the hive). This is placed on the hive prior to inspection (or removed if one is left on the hive all the time). A few minutes are allowed for the calibration cycle (TODO: some kind of feedback) and an inspection is made. All readings can be discarded during manipulation. When the hive again becomes stable, another data point is taken - this is the new zero. The initial delta when the weight is placed/removed on the hive, provides a slope measurement. In this way any non-linearity is removed. 
+
+What else? My primary objective is to make this thing be cheep enough that the average beekeeper will be willing to spring for one or two systems. If the scale alone is $3-800, then the price point is WAY too high. I would like to make it the price of the wood. Kinda tight I know.    
